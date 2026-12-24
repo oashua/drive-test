@@ -1,6 +1,6 @@
 # 交接文档 · 摩托车驾考题库站（drive_test）
 
-> 更新于 2026-12-24。接手者按本文档可从零继续，不需要之前的对话上下文。
+> 更新于 2026-12-24（v3：站点功能已完成，见第 3 节）。接手者按本文档可从零继续，不需要之前的对话上下文。
 
 ## 0. 需求原话与目标
 
@@ -17,7 +17,7 @@
 
 | 项 | 值 |
 | --- | --- |
-| 本地路径 | `D:\DIY\drive_test` |
+| 本地路径 | `D:\DIY\drive_test`（Windows）/ `~/code/drive-test`（Linux） |
 | 远端 | `https://github.com/oashua/drive-test.git`，分支 `main` |
 | 线上地址 | `https://oashua.github.io/drive-test/`（GitHub Pages，根目录已有 `.nojekyll`） |
 | 运行时 | Node v22.18（`D:\Software\nodejs\node.exe`）；Python 3.9（`D:\Software\miniconda3`） |
@@ -25,7 +25,7 @@
 
 **已知环境坑**
 
-- 本机 Codex 的沙箱 `exec_command` 一直报 `helper_unknown_error: setup refresh had errors`，所有命令都必须 `require_escalated` 执行；`git` 已配置 `safe.directory`。
+- 沙箱内 `.git` 只读、无法监听本地端口、headless Chrome 会崩：`git pull/push`、`python -m http.server`、Chrome 验收都需要 `require_escalated`。
 - 手机端预览图 `mobile.png` 是旧版首页截图，可删。
 
 ---
@@ -108,18 +108,29 @@ images/<id>.jpg       313 张题目配图
 - [x] 1288 题全量抓取（含解析、技巧、313 张图）
 - [x] 分章 JSON + `manifest.json` + `all.json`
 - [x] `style.css`（整套设计系统，见第 5 节）
-- [x] 首次提交并推送（commit `782a746`）
+- [x] `index.html` 重写：无外站链接，统计 + 专题入口 + 错题/收藏 + 13 章进度
+- [x] `practice.html` + `app.js`：顺序 / 随机 / 背题 / 错题本 / 收藏，题号面板，键盘操作，结果页
+- [x] 错题本 + 收藏（localStorage，key `dt.v1`，结构与第 5 节一致）
+- [x] `data/topics.json`：13 个专题、58 张知识卡，全部事实已用 `find.mjs` 对照题库核对
+- [x] `topics.html` / `topic.html`：专题列表与详情（知识卡 + 挂题可展开看答案解析）
+- [x] `version.txt` = `v3`，更新检查已迁入 `app.js`（`VER` 常量）
+- [x] headless Chrome 验收：答题判定、持久化、错题自动移出、面板、背题、专题页均通过
 
-### 未完成（按此顺序做）
+### 未完成
 
-1. **`index.html` 重写** —— 现在仍是「跳转驾校一点通」的旧索引页，必须替换
-2. **`practice.html` + `app.js`** —— 做题页（核心功能）
-3. **`data/topics.json`** —— 专题知识点内容（第 4 节有大纲和已核对事实）
-4. **`topics.html` / `topic.html`** —— 专题列表与详情
-5. **错题本 + 收藏** —— 基于 localStorage
-6. **`exam.html`** —— 模拟考试（可选，50 题 / 30 分钟 / 90 分合格）
-7. 真机验证 + `version.txt` 升到 `v3` + 推送部署
-8. （可选）图片压缩：313 张共 20MB，转 WebP 可压到 3–5MB
+1. **真机验证**（375px 宽无横向滚动、图片不溢出）—— 桌面 headless 测过，手机没测
+2. **`exam.html` 模拟考试**（可选，50 题 / 30 分钟 / 90 分合格）—— 首页「快捷入口」暂无入口
+3. （可选）图片压缩：313 张共 21MB，转 WebP 可压到 3–5MB
+4. （可选）删除旧截图 `mobile.png`
+
+### 题库里查不到、写专题时已刻意回避的考点
+
+饮酒后驾驶营运机动车 5000 元档、高速最低 60 / 摩托车高速限速、实习期上高速陪同、组织他人买分卖分记 12 分。
+以后要补，先 `node tools/find.mjs` 确认有题再写。
+
+### 专题新增了一个
+
+原大纲 12 个之外加了 `emergency`（紧急避险：爆胎 / 制动与侧滑 / 着火落水），对应科四 k4-5。
 
 ---
 

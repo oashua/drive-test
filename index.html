@@ -1,36 +1,34 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#172f29">
-<title>D 照速记 · 摩托车理论练习</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#172f29;font:16px system-ui,sans-serif}main{max-width:720px;margin:auto;padding:32px 20px}header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header b{font-size:23px}header i{display:inline-block;background:#d3f65f;padding:1px 9px;border-radius:9px;margin-right:7px}small,footer{font-size:13px;color:#586961}article{background:#172f29;color:white;border-radius:24px;margin:30px 0;padding:30px 24px;position:relative;overflow:hidden}article b{color:#d3f65f;font-size:13px;letter-spacing:2px}h1{font-size:clamp(32px,6vw,46px);line-height:1.23;letter-spacing:-1px;margin:20px 0}p{font-size:14px;line-height:1.8}svg{width:38%;position:absolute;right:0;top:20px;transform:rotate(-9deg)}section{padding:20px;background:white;border-radius:18px;margin-bottom:12px}section b{display:block;margin-bottom:5px}em{font-size:12px;font-style:normal;background:#eef1ea;padding:6px 10px;border-radius:20px;white-space:nowrap}footer{margin:28px 0}button{font:inherit;color:inherit;background:none;border:1px solid #ccd4ca;padding:9px 12px;border-radius:10px}button:active{background:#d3f65f}
-section{display:block;padding:18px}summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-section a{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #eff1e9;margin-top:12px;padding-top:12px;font-size:15px;color:#244b40;text-decoration:none}
-section a small{white-space:nowrap}article{margin:22px 0}article p{margin:0}article h1{font-size:clamp(28px,6vw,40px)}
-</style>
+<link rel="stylesheet" href="style.css?v3">
+</head>
+<title>D 照速记 · 上海摩托车驾考题库</title>
+<body data-page="home">
+<header class="topbar"><span class="brand"><i>D</i>照速记</span><div class="tb-title"></div><small>上海 · 摩托车</small></header>
 <main>
-<header><b><i>D</i>照速记</b><small>上海 · 摩托车</small></header>
-<article><b>驾校一点通 · 题号索引</b><h1>1,288 道题<br>分 13 个专题练</h1>
-<svg viewBox="0 0 160 170" fill="#d3f65f" aria-hidden="true"><path d="M20 79C20 43 46 18 80 18s61 27 61 61v40q0 8-8 11l-75 15-35-17 3-21h42l10-26z"/><path d="M15 85h57l-7 17H20z" fill="#f6f6ef"/><circle cx="92" cy="82" r="10" fill="#172f29"/><path d="M97 20 122 68l-12 1 30 39M40 116h21m-17 8h13" stroke="#172f29" stroke-width="5" fill="none"/></svg>
-<p>科一第 593～767 题为上海地方题。</p></article>
-<p>点击专题前往原站练习。首次打开请将城市切换到「上海」，车型选「摩托车」，再从这里进入。</p>
-<div id="list"></div>
-<footer><span id="status" role="status">题号已核对 · 正在整理速记卡</span><button onclick="check(true)">检查更新</button></footer>
+<section class="hero"><span class="glow"></span>
+<div class="kicker">D 照速记</div>
+<h1>1,288 道题<br><em>13 章 · 13 个专题</em></h1>
+<p>科目一 + 科目四全量题库，带解析与技巧。做题之外，把扣分、罚款整理成专题一次记牢。</p>
+</section>
+<div class="stats" id="stats"></div>
+<div class="sec-head"><h2>专题速记</h2><a href="topics.html">全部 ›</a></div>
+<div class="topic-grid" id="topics"></div>
+<div class="sec-head"><h2>快捷入口</h2></div>
+<div class="quick" id="quick">
+<a href="practice.html?ch=all&mode=wrong"><span>✗</span>错题本 <small id="wrong-count"></small></a>
+<a href="practice.html?ch=all&mode=fav"><span>★</span>收藏 <small id="fav-count"></small></a>
+<a class="lite" href="practice.html?ch=k1&mode=random"><span>1</span>科目一随机</a>
+<a class="lite" href="practice.html?ch=k4&mode=random"><span>4</span>科目四随机</a>
+</div>
+<div class="sec-head"><h2>章节练习</h2></div>
+<div id="chapters"></div>
+<footer class="foot"><span id="status" role="status">v3</span><button type="button" class="btn" id="check">检查更新</button></footer>
 </main>
-<script src="order.js?v2"></script>
-<script src="chapters.js?v2"></script>
-<script>
-const labels={"k1-1":"驾照与车辆管理","k1-2":"道路通行与交通信号","k1-3":"违法行为与处罚","k1-4":"事故处理","k1-8":"安全行车与急救","k1-9":"上海地方题","k4-1":"安全行车","k4-2":"文明礼让","k4-3":"交通信号与场景","k4-4":"恶劣天气与复杂道路","k4-5":"紧急避险","k4-6":"次生事故与伤员急救","k4-7":"典型事故分析"};
-for (let km of [1,4]) {
- const root='https://mnks.jxedt.com/ekm'+km+'/';
- const links=Object.keys(labels).filter(id=>id[1]==km).map(id=>'<a target="_blank" rel="noopener" href="'+root+'zjlx/'+id.slice(3)+'/">'+labels[id]+'<small>'+chapters[id].length+' 题 ↗</small></a>').join('');
- document.getElementById('list').insertAdjacentHTML('beforeend','<section><details open><summary><b>科目'+(km===1?'一':'四')+'</b><em>'+order['k'+km].length+' 题 ⌄</em></summary><a href="'+root+'sxlx/" target="_blank" rel="noopener">顺序练习<small>全部 ↗</small></a>'+links+'</details></section>');
-}
-</script>
-<script>
-const check=async(manual=false)=>{let el=document.getElementById('status');try{let r=await fetch('./version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();let v=(await r.text()).trim();if(/^v\d+$/.test(v)&&v!=='v2'){location.replace('./?v='+v);return}if(manual)el.textContent='当前已是最新版本'}catch{el.textContent='暂时无法检查更新，请稍后重试'}};
-setInterval(()=>{if(!document.hidden)check()},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
-</script>
+<script src="app.js?v3"></script>
+</body>
 </html>
