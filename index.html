@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172f29">
+<title>D 照速记 · 摩托车理论练习</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#172f29;font:16px system-ui,sans-serif}main{max-width:720px;margin:auto;padding:32px 20px}header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header b{font-size:23px}header i{display:inline-block;background:#d3f65f;padding:1px 9px;border-radius:9px;margin-right:7px}small,footer{font-size:13px;color:#586961}article{background:#172f29;color:white;border-radius:24px;margin:30px 0;padding:30px 24px;position:relative;overflow:hidden}article b{color:#d3f65f;font-size:13px;letter-spacing:2px}h1{font-size:clamp(32px,6vw,46px);line-height:1.23;letter-spacing:-1px;margin:20px 0}p{font-size:14px;line-height:1.8}svg{width:38%;position:absolute;right:0;top:20px;transform:rotate(-9deg)}section{padding:20px;background:white;border-radius:18px;margin-bottom:12px}section b{display:block;margin-bottom:5px}em{font-size:12px;font-style:normal;background:#eef1ea;padding:6px 10px;border-radius:20px;white-space:nowrap}footer{margin:28px 0}button{font:inherit;color:inherit;background:none;border:1px solid #ccd4ca;padding:9px 12px;border-radius:10px}button:active{background:#d3f65f}
+</style>
+<main>
+<header><b><i>D</i>照速记</b><small>摩托车理论练习</small></header>
+<article><b>备考路线 / 01</b><h1>分专题记，<br>按错题练。</h1>
+<svg viewBox="0 0 160 170" fill="#d3f65f" aria-hidden="true"><path d="M20 79C20 43 46 18 80 18s61 27 61 61v40q0 8-8 11l-75 15-35-17 3-21h42l10-26z"/><path d="M15 85h57l-7 17H20z" fill="#f6f6ef"/><circle cx="92" cy="82" r="10" fill="#172f29"/><path d="M97 20 122 68l-12 1 30 39M40 116h21m-17 8h13" stroke="#172f29" stroke-width="5" fill="none"/></svg>
+<p>先熟悉通行规则，再练危险判断。</p></article>
+<section><div><b>科目一</b><small>准驾车型 · 标志标线 · 记分规则</small></div><em>整理中</em></section>
+<section><div><b>科目四</b><small>安全骑行 · 避险处置 · 文明驾驶</small></div><em>整理中</em></section>
+<footer><span id="status" role="status">网站已上线 · 自动检查更新</span><button onclick="check(true)">检查更新</button></footer>
+</main>
+<script>
+const check=async(manual=false)=>{let el=document.getElementById('status');try{let r=await fetch('./version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();let v=(await r.text()).trim();if(/^v\d+$/.test(v)&&v!=='v1'){location.replace('./?v='+v);return}if(manual)el.textContent='当前已是最新版本'}catch{el.textContent='暂时无法检查更新，请稍后重试'}};
+setInterval(()=>{if(!document.hidden)check()},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+</script>
+</html>
