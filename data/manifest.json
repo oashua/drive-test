@@ -1,0 +1,107 @@
+{
+ "generated": "2026-12-24",
+ "stats": {
+  "total": 1288,
+  "k1": 767,
+  "k4": 521,
+  "judge": 657,
+  "single": 541,
+  "multi": 90,
+  "withImage": 313,
+  "withExplain": 1288,
+  "withSkill": 1288
+ },
+ "chapters": [
+  {
+   "key": "k1-1",
+   "subject": 1,
+   "title": "驾照与车辆管理",
+   "count": 115,
+   "file": "data/k1-1.json"
+  },
+  {
+   "key": "k1-2",
+   "subject": 1,
+   "title": "道路通行与交通信号",
+   "count": 318,
+   "file": "data/k1-2.json"
+  },
+  {
+   "key": "k1-3",
+   "subject": 1,
+   "title": "违法行为与处罚",
+   "count": 77,
+   "file": "data/k1-3.json"
+  },
+  {
+   "key": "k1-4",
+   "subject": 1,
+   "title": "事故处理",
+   "count": 24,
+   "file": "data/k1-4.json"
+  },
+  {
+   "key": "k1-8",
+   "subject": 1,
+   "title": "安全行车与急救",
+   "count": 58,
+   "file": "data/k1-8.json"
+  },
+  {
+   "key": "k1-9",
+   "subject": 1,
+   "title": "上海地方题",
+   "count": 175,
+   "file": "data/k1-9.json"
+  },
+  {
+   "key": "k4-1",
+   "subject": 4,
+   "title": "安全行车",
+   "count": 128,
+   "file": "data/k4-1.json"
+  },
+  {
+   "key": "k4-2",
+   "subject": 4,
+   "title": "文明礼让",
+   "count": 68,
+   "file": "data/k4-2.json"
+  },
+  {
+   "key": "k4-3",
+   "subject": 4,
+   "title": "交通信号与场景",
+   "count": 101,
+   "file": "data/k4-3.json"
+  },
+  {
+   "key": "k4-4",
+   "subject": 4,
+   "title": "恶劣天气与复杂道路",
+   "count": 122,
+   "file": "data/k4-4.json"
+  },
+  {
+   "key": "k4-5",
+   "subject": 4,
+   "title": "紧急避险",
+   "count": 33,
+   "file": "data/k4-5.json"
+  },
+  {
+   "key": "k4-6",
+   "subject": 4,
+   "title": "次生事故与伤员急救",
+   "count": 51,
+   "file": "data/k4-6.json"
+  },
+  {
+   "key": "k4-7",
+   "subject": 4,
+   "title": "典型事故分析",
+   "count": 18,
+   "file": "data/k4-7.json"
+  }
+ ]
+}
