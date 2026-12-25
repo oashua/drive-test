@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 
-const VER = 'v3';
+const VER = 'v4';
 const LBL = 'ABCD';
 const TYPE = { 1: '判断', 2: '单选', 3: '多选' };
 const TYPECLS = { 1: 'judge', 2: 'single', 3: 'multi' };
@@ -340,7 +340,7 @@ async function initTopics() {
 async function initTopic() {
   const id = new URLSearchParams(location.search).get('t');
   const [t, all] = await Promise.all([getJSON('data/topics.json'), allQs()]);
-  const tp = t.topics.find((x) => x.id === id) || t.topics[0];
+  const tp = t.topics.find((x) => x.id === (id === 'fine' ? 'score' : id)) || t.topics[0];
   document.title = `${tp.title} · 专题速记`;
   $('.topic-hero').innerHTML = `<div class="em">${tp.em}</div><h1>${esc(tp.title)}</h1><p>${esc(tp.desc)}</p>`;
   const byId = new Map(all.map((q) => [q.id, q]));
